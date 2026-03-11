@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    import 'package:flutter/material.dart';
+
+class secondScreen extends StatefulWidget {
+  final double newsneakers;
+  final double newbag;
+  final double newwatch;
+  final double newsunglasses;
+
+  final double sub;
+  final double ship;
+  final double tax;
+  final double total;
+
+  const secondScreen({
+    super.key,
+    required this.newsneakers,
+    required this.newbag,
+    required this.newwatch,
+    required this.newsunglasses,
+    required this.sub,
+    required this.ship,
+    required this.tax,
+    required this.total,
+  });
+
+  @override
+  State<secondScreen> createState() => _secondScreenState();
+}
+
+class _secondScreenState extends State<secondScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text("Sneakers x ${widget.newsneakers.toInt()} = ${widget.newsneakers * 800}"),
+            Text("Bag x ${widget.newbag.toInt()} = ${widget.newbag * 600}"),
+            Text("Watch x ${widget.newwatch.toInt()} = ${widget.newwatch * 400}"),
+            Text("Sunglasses x ${widget.newsunglasses.toInt()} = ${widget.newsunglasses * 200}"),
+
+            SizedBox(height: 20),
+
+            Text(
+              "SUBTOTAL: ${widget.sub}",
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            Text("SHIPPING: ${widget.ship}"),
+            Text("TAX: ${widget.tax}"),
+
+            SizedBox(height: 20),
+
+            Text("======= TOTAL: ${widget.total} ======"),
+          ],
+        ),
+      ),
+    );
+  }
+}
+</body>
+</html>
